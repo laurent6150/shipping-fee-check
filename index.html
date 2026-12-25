@@ -51,7 +51,7 @@ footer p{margin-bottom:8px}.presets{display:flex;gap:6px;flex-wrap:wrap;margin-t
 <p>For your own mix, group a month of parcels by billed weight and zone. The $1 Apify report compares up to 10,000 groups in one run. Export one full JSON result and <a href="#importM" onclick="document.getElementById('importM').open=true">load it below</a> for the margin analysis and Excel CSV. Only base rates are in the paid report. Costs and margins stay on this device.</p>
 <details><summary style="cursor:pointer">Example input for Apify</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{"shipments":[{"unit":"lb","weight":1,"zone":2,"count":100},{"unit":"lb","weight":2,"zone":4,"count":100}]}</pre><p>Replace the sample with your own totals. Leave out names, addresses and order IDs. Running the example also costs $1.</p></details>
 <details><summary style="cursor:pointer;padding:12px 0">Prepare my input from Excel</summary><label>Paste four columns without headings · unit, billed weight, zone, monthly count<textarea id="rawGroups" autocomplete="off" rows="4" maxlength="500000" style="display:block;width:100%;font-size:16px" placeholder="lb,1,2,100&#10;lb,2,4,100"></textarea></label><small>Use tabs or commas. Use oz with 4, 8, 12 or 15.999, or lb with a whole number from 1 to 70. Zones 1–9. Up to 1,000,000 parcels per row. Repeated groups add together.</small><p id="groupStatus" role="status"></p><label>Copy into the JSON input on Apify. Review counts before running.<textarea readonly rows="3" style="display:block;width:100%" id="readyGroups" onclick="this.select()"></textarea></label></details>
-<p>Available until Dec 26, 2026 at 10:15 a.m. US Eastern (15:15 UTC).</p><a class="cta" href="https://apify.com/luteous_filefish/usps-ground-advantage-rate-impact?utm_source=shipping_fee_check_web&amp;utm_medium=referral&amp;utm_campaign=usps_2027" rel="noreferrer" target="_blank">Compare my zones on Apify · $1 →</a><a href="https://apify.com/luteous_filefish/usps-ground-advantage-rate-impact/examples/usps-ground-advantage-rate-impact-task" target="_blank" rel="noreferrer">See the 200-parcel example</a></aside>
+<p>Available until Jan 31, 2027 at 10:00 a.m. US Eastern (15:00 UTC).</p><a class="cta" href="https://apify.com/luteous_filefish/usps-ground-advantage-rate-impact?utm_source=shipping_fee_check_web&amp;utm_medium=referral&amp;utm_campaign=usps_2027" rel="noreferrer" target="_blank">Compare my zones on Apify · $1 →</a><a href="https://apify.com/luteous_filefish/usps-ground-advantage-rate-impact/examples/usps-ground-advantage-rate-impact-task" target="_blank" rel="noreferrer">See the 200-parcel example</a></aside>
 <section id="mix" style="margin:20px 0">
 <h2>What should you charge next month?</h2>
 <p id="mixSource">Example month · 100 one-pound parcels to Zone 2 and 100 two-pound parcels to Zone 4.</p>
@@ -101,7 +101,7 @@ for(let i=1;i<=9;i++)$('zone').add(new Option('Zone '+i,String(i)));
 let timer;
 function expiry(){
   clearTimeout(timer);
-  const left=Date.parse('2026-12-26T15:15:00Z')-Date.now();
+  const left=Date.parse('2027-01-31T15:00:00Z')-Date.now();
   if(left<=0){$('paid')?.remove();return}
   if($('paid'))$('paid').hidden=false;
   timer=setTimeout(expiry,Math.min(2147483647,left+10));
