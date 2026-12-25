@@ -31,7 +31,7 @@ footer p{margin-bottom:8px}.presets{display:flex;gap:6px;flex-wrap:wrap;margin-t
 .rates{margin:0 0 24px}.rates p{margin:6px 0 14px}.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:8px 10px;text-align:right;border-bottom:1px solid #ccd9d7;white-space:nowrap}th:first-child{text-align:left;position:sticky;left:0;background:white}summary{cursor:pointer;color:#005e5a;font-weight:650;padding:14px 0}
 </style></head>
 <body><main><header><b><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M12 2 2 7v10l10 5 10-5V7ZM2 7l10 5 10-5M12 12v10M7 4.5l10 5V14"/></svg>Shipping fee check</b><small>Free · Runs on your device</small></header>
-<h1>Does your flat fee cover shipping?</h1>
+<h1>Does your flat fee cover shipping?</h1><p><a href="#mix"><strong>Plan your monthly margin and free shipping threshold →</strong></a> Try 200 example orders and download a CSV for Excel.</p>
 <p>Check one weight and zone using proposed January 2027 USPS Ground Advantage Commercial base rates.</p>
 <noscript>Enable JavaScript to calculate your shipping costs.</noscript>
 <article><section><div class="line"><h2>Your shipments</h2><button id="reset">Reset</button></div>
@@ -46,8 +46,31 @@ footer p{margin-bottom:8px}.presets{display:flex;gap:6px;flex-wrap:wrap;margin-t
 <div class="line">Break-even fee per parcel <b id="breakEven"></b></div><div class="line">Base postage per parcel <b id="base"></b></div>
 <div class="line">Added fuel per parcel <b id="fuelCost"></b></div><div class="line">Total cost with extras <b id="total"></b></div><div class="line">Fees collected <b id="revenue"></b></div>
 <small>Change in total base postage</small><div class="line">vs. July 2026 <b id="july"></b></div><div class="line">vs. October 2026 peak <b id="october"></b></div></div></section></article>
-<aside id="paid" hidden><h2>Shipping to several zones?</h2><p>Compare base postage for up to 10,000 weight and zone groups in one $1 report. Enter groups on Apify. Fees and packing costs stay here.</p>
-<a class="cta" href="https://apify.com/luteous_filefish/usps-ground-advantage-rate-impact?utm_source=shipping_fee_check_web&amp;utm_medium=referral&amp;utm_campaign=usps_2027" rel="noreferrer" target="_blank">View our $1 report on Apify →</a><a href="https://apify.com/luteous_filefish/usps-ground-advantage-rate-impact/examples/usps-ground-advantage-rate-impact-task" target="_blank" rel="noreferrer">See the 200-parcel example</a></aside>
+<aside id="paid" hidden><h2>Do you need to raise your flat fee?</h2>
+<p>In this 200-order example, charging $8.25 leaves a $112 gap including packing. Raising the fee to $8.81 covers the average cost before fuel. <a href="#mix">Change the example</a> for free.</p>
+<p>For your own mix, group a month of parcels by billed weight and zone. The $1 Apify report compares up to 10,000 groups in one run. Export one full JSON result and <a href="#importM" onclick="document.getElementById('importM').open=true">load it below</a> for the margin analysis and Excel CSV. Only base rates are in the paid report. Costs and margins stay on this device.</p>
+<details><summary style="cursor:pointer">Example input for Apify</summary><pre style="white-space:pre-wrap;overflow-wrap:anywhere">{"shipments":[{"unit":"lb","weight":1,"zone":2,"count":100},{"unit":"lb","weight":2,"zone":4,"count":100}]}</pre><p>Replace the sample with your own totals. Leave out names, addresses and order IDs. Running the example also costs $1.</p></details>
+<details><summary style="cursor:pointer;padding:12px 0">Prepare my input from Excel</summary><label>Paste four columns without headings · unit, billed weight, zone, monthly count<textarea id="rawGroups" autocomplete="off" rows="4" maxlength="500000" style="display:block;width:100%;font-size:16px" placeholder="lb,1,2,100&#10;lb,2,4,100"></textarea></label><small>Use tabs or commas. Use oz with 4, 8, 12 or 15.999, or lb with a whole number from 1 to 70. Zones 1–9. Up to 1,000,000 parcels per row. Repeated groups add together.</small><p id="groupStatus" role="status"></p><label>Copy into the JSON input on Apify. Review counts before running.<textarea readonly rows="3" style="display:block;width:100%" id="readyGroups" onclick="this.select()"></textarea></label></details>
+<p>Available until Dec 26, 2026 at 10:15 a.m. US Eastern (15:15 UTC).</p><a class="cta" href="https://apify.com/luteous_filefish/usps-ground-advantage-rate-impact?utm_source=shipping_fee_check_web&amp;utm_medium=referral&amp;utm_campaign=usps_2027" rel="noreferrer" target="_blank">Compare my zones on Apify · $1 →</a><a href="https://apify.com/luteous_filefish/usps-ground-advantage-rate-impact/examples/usps-ground-advantage-rate-impact-task" target="_blank" rel="noreferrer">See the 200-parcel example</a></aside>
+<section id="mix" style="margin:20px 0">
+<h2>What should you charge next month?</h2>
+<p id="mixSource">Example month · 100 one-pound parcels to Zone 2 and 100 two-pound parcels to Zone 4.</p>
+<div class="inputs">
+<label>Average order ($)<input id="basketM" inputmode="decimal" value="40"></label>
+<label>Margin before shipping (%)<input id="marginM" inputmode="decimal" value="40"></label>
+<label>Shipping collected per order ($)<input id="feeM" inputmode="decimal" value="8.25"></label>
+<label>Packing per order ($)<input id="packM" inputmode="decimal" value="0.50"></label>
+<label>Target margin after free shipping (%)<input id="targetM" inputmode="decimal" value="20"></label>
+<label>January fuel scenario (%)<input id="fuelM" inputmode="decimal" value="0"></label>
+</div>
+<p><small>Use one parcel per order. Enter the margin left after product costs and selling fees. Set shipping collected to 0 for free shipping. The 11% fuel example applies only to Jan 17–23, 2027. For a month, use your own assumption.</small></p>
+<div id="metricsM" aria-live="polite"></div>
+<p><small>Compared with July 2026 base rates, holding volume and selling costs constant. Price lift assumes you keep every extra dollar. Free shipping uses average costs and a constant merchandise margin. Heavier baskets or percentage fees can raise the threshold.</small></p>
+<div class="presets"><button id="saveM">Download Excel CSV</button><button id="useM">Use the parcel above</button><button id="demoM">Reset example</button></div>
+<details id="importM"><summary style="cursor:pointer;padding:16px 0;font-weight:700">Load your monthly mix from a JSON report</summary>
+<p>Choose the single report or a one-item JSON dataset. Your file stays on this device. Only use grouped counts, weights and zones.</p>
+<label>Report (up to 4 MB)<input type="file" id="fileM" accept=".json,application/json"></label></details>
+<p id="noticeM" role="status"></p></section>
 <section class="rates"><h2>USPS Ground Advantage 2027 rate chart by weight and zone</h2>
 <p>Proposed January 2027 Commercial base postage per parcel, before fuel and packing. Find your zone on a postage receipt or in your shipping account.</p>
 <div class="scroll" tabindex="0" role="region" aria-label="Rates up to 10 lb"><table><thead><tr><th scope="col">Weight</th><th scope="col">Zone 1</th><th scope="col">Zone 2</th><th scope="col">Zone 3</th><th scope="col">Zone 4</th><th scope="col">Zone 5</th><th scope="col">Zone 6</th><th scope="col">Zone 7</th><th scope="col">Zone 8</th><th scope="col">Zone 9</th></tr></thead><tbody><tr><th scope="row">Under 1 lb</th><td>$6.90</td><td>$6.92</td><td>$7.24</td><td>$7.40</td><td>$7.61</td><td>$7.77</td><td>$7.96</td><td>$8.27</td><td>$8.27</td></tr><tr><th scope="row">1 lb</th><td>$7.97</td><td>$8.02</td><td>$8.25</td><td>$8.35</td><td>$8.77</td><td>$9.57</td><td>$9.71</td><td>$10.18</td><td>$10.18</td></tr><tr><th scope="row">2 lb</th><td>$8.24</td><td>$8.30</td><td>$8.43</td><td>$8.60</td><td>$9.79</td><td>$11.36</td><td>$11.52</td><td>$12.28</td><td>$12.28</td></tr><tr><th scope="row">3 lb</th><td>$8.70</td><td>$8.71</td><td>$9.06</td><td>$9.59</td><td>$11.35</td><td>$13.33</td><td>$13.58</td><td>$15.01</td><td>$15.01</td></tr><tr><th scope="row">4 lb</th><td>$9.15</td><td>$9.36</td><td>$9.61</td><td>$10.45</td><td>$12.60</td><td>$14.88</td><td>$15.18</td><td>$17.18</td><td>$17.18</td></tr><tr><th scope="row">5 lb</th><td>$9.61</td><td>$9.66</td><td>$9.95</td><td>$10.81</td><td>$13.23</td><td>$15.59</td><td>$15.94</td><td>$18.30</td><td>$18.30</td></tr><tr><th scope="row">6 lb</th><td>$9.80</td><td>$9.86</td><td>$10.17</td><td>$11.33</td><td>$14.01</td><td>$16.57</td><td>$16.96</td><td>$19.73</td><td>$19.73</td></tr><tr><th scope="row">7 lb</th><td>$9.87</td><td>$9.91</td><td>$10.42</td><td>$11.68</td><td>$14.62</td><td>$17.32</td><td>$17.84</td><td>$20.81</td><td>$20.81</td></tr><tr><th scope="row">8 lb</th><td>$9.97</td><td>$10.09</td><td>$11.27</td><td>$12.20</td><td>$15.20</td><td>$18.00</td><td>$18.60</td><td>$21.83</td><td>$21.83</td></tr><tr><th scope="row">9 lb</th><td>$10.80</td><td>$11.04</td><td>$12.16</td><td>$13.39</td><td>$15.81</td><td>$18.77</td><td>$19.47</td><td>$22.97</td><td>$22.97</td></tr><tr><th scope="row">10 lb</th><td>$11.69</td><td>$12.03</td><td>$12.93</td><td>$14.17</td><td>$16.45</td><td>$19.57</td><td>$20.34</td><td>$24.16</td><td>$24.16</td></tr></tbody></table></div>
@@ -104,4 +127,69 @@ $('heavy').onclick=()=>preset('2 lb','4','100','8.25','');
 $('fuel').addEventListener('change',redraw);
 $('reset').onclick=()=>{$('fuel').checked=false;preset('1 lb','2','100','8.25','0.50')};
 $('reset').onclick();
+
+(()=>{
+const keys=['basketM','marginM','feeM','packM','targetM','fuelM'],defaults=keys.map(k=>$(k).value);
+const demo=[{weight:1,unit:'lb',zone:2,count:100},{weight:2,unit:'lb',zone:4,count:100}];
+let mix,exportRows,nonce=0;
+function loadMix(rows,report){
+ if(!Array.isArray(rows)||!rows.length||rows.length>666)throw Error();
+ const seen=new Set();let n=0,jul=0,jan=0,oct=0;
+ const a=rows.map(x=>{
+ const {weight,unit,zone,count}=x;
+ if(typeof weight!=='number'||!['oz','lb'].includes(unit)||!Number.isInteger(zone)||zone<1||zone>9||!Number.isInteger(count)||count<1||count>1e10)throw Error();
+ const index=bands.indexOf(weight+' '+unit)*9+zone-1;if(index<0||seen.has(index))throw Error();seen.add(index);
+ const [j,o,k]=prices[index];
+ if(report&&(x.julyCents!==j*count||x.januaryCents!==k*count||x.octoberCents!==o*count))throw Error();
+ n+=count;jul+=j*count;jan+=k*count;oct+=o*count;
+ return {weight,unit,zone,count,j,k};
+ });
+ if(n>1e10||report&&(report.shipmentCount!==n||report.julyCents!==jul||report.octoberCents!==oct||report.januaryCents!==jan||report.currency!=='USD'))throw Error();
+ return {a,n,jul,jan};
+}
+function draw(){
+ exportRows=null;$('saveM').disabled=true;const box=$('metricsM');box.replaceChildren();
+ if(!mix)return;
+ const v=keys.map(k=>$(k).value.trim());
+ const [basket,margin,fee,pack,target,fuel]=v.map(x=>Math.round(Number(x)*100));
+ if(v.some(x=>!/^\d{1,5}(?:\.\d{1,2})?$/.test(x))||!basket||!margin||margin>10000||fuel>10000||target>=margin){
+ box.textContent='Use positive order value, nonnegative costs and percentages up to 100. Target must be below margin. Use at most two decimal places.';return;}
+ const {a,n,jul,jan}=mix;
+ const fuelCost=k=>Math.floor((k*fuel+5000)/10000);
+ const extra=a.reduce((s,x)=>s+fuelCost(x.k)*x.count,0);
+ const shipping=jan+extra+pack*n,diff=jan+extra-jul,net=fee*n-shipping;
+ const roundUp=(x,y)=>Number((BigInt(x)+BigInt(y)-1n)/BigInt(y));
+ const floor=Number((BigInt(shipping)*10000n+BigInt(n*(margin-target))-1n)/BigInt(n*(margin-target)));
+ const lift=roundUp(Math.max(0,-net),n),breakEven=roundUp(shipping,n);
+ const money=x=>(x/100).toFixed(2);
+ const lines=[['Monthly parcels',n],['July base postage',jul],['January proposed base',jan],['Estimated January fuel',extra],['Monthly shipping incl. packing',shipping],['Postage change vs July',diff],['Margin change if prices stay fixed',-diff],['Shipping collected less costs',net],['Break-even flat fee',breakEven],['Or add per order at current fee',lift],['Free shipping from',floor]];
+ const profit=basket*margin/10000+net/n;
+ for(const [label,val] of [...lines,['Contribution per order',Math.round(profit)]]){
+ const line=document.createElement('div');line.className='line';line.style.cssText='gap:8px;flex-wrap:wrap;padding:7px 0;border-bottom:1px solid #dfe8e5';
+ const b=document.createElement('b');b.textContent=label===lines[0][0]?String(n):cash(val);b.style.cssText='overflow-wrap:anywhere;max-width:100%;color:'+(val<0?'#9c3721':'#005e5a');line.append(label,b);box.append(line);}
+ exportRows=[['Shipping Fee Check','USD or stated unit'],['Mix',$('mixSource').textContent],['Scenario','January 2027 proposed commercial vs July 2026'],...keys.map((k,i)=>[$(k).parentElement.textContent.trim(),money([basket,margin,fee,pack,target,fuel][i])]),...lines.map(([l,x],i)=>[l,i?money(x):x]),['Contribution per order',money(Math.round(profit))],[],['Weight','Unit','Zone','Orders','July base USD','January base USD','Fuel USD','Packing USD','Fee balance USD'],...a.map(x=>[x.weight,x.unit,x.zone,x.count,...[x.j,x.k,fuelCost(x.k),pack,fee-pack-x.k-fuelCost(x.k)].map(y=>money(y*x.count))])];
+ $('saveM').disabled=false;
+}
+function set(rows,label,report){mix=loadMix(rows,report);$('mixSource').textContent=label;$('noticeM').textContent='';draw()}
+function fail(msg){mix=null;$('mixSource').textContent='No mix loaded';$('noticeM').textContent=msg;draw()}
+$('fileM').onchange=async e=>{const f=e.target.files[0];if(!f)return;const token=++nonce;fail('Checking totals…');
+ try{if(f.size>4000000)throw Error();const raw=JSON.parse(await f.text());if(token!==nonce)return;const r=Array.isArray(raw)&&raw.length===1?raw[0]:raw;set(r.rows,'Imported mix · '+r.rows.length+' verified groups',r)}
+ catch{if(token===nonce)fail('Could not verify this report. Use one unmodified JSON result matching these rates.')}finally{e.target.value=''}};
+$('useM').onclick=()=>{nonce++;const [a,b]=$('weight').value.split(' ');$('feeM').value=$('fee').value;$('packM').value=$('packing').value||'0';$('fuelM').value=$('fuel').checked?'11':'0';
+ try{set([{weight:+a,unit:b,zone:+$('zone').value,count:+$('count').value}],'Single group copied from above · '+a+' '+b+' · Zone '+$('zone').value)}catch{fail('Check the parcel count above.')}};
+$('saveM').onclick=()=>{if(!exportRows)return;const csv=exportRows.map(row=>row.map(x=>'"'+String(x).replaceAll('"','""')+'"').join(',')).join('\r\n');const link=document.createElement('a');link.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));link.download='shipping-margin.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000)};
+keys.forEach(k=>$(k).addEventListener('input',draw));
+$('demoM').onclick=()=>{nonce++;keys.forEach((k,i)=>$(k).value=defaults[i]);set(demo,'Example month · 100 one-pound parcels to Zone 2 and 100 two-pound parcels to Zone 4.')};$('demoM').onclick();
+})();
+if($('rawGroups'))$('rawGroups').oninput=()=>{
+ const out=$('readyGroups'),msg=$('groupStatus');out.value='';msg.textContent='';
+ const src=$('rawGroups').value.trim();if(!src)return;
+ const lines=src.split(/\r?\n/);if(lines.length>10000){msg.textContent='Limit the input to 10,000 groups.';return}
+ const shipments=[];let total=0;
+ for(const line of lines){
+ const cols=line.split(/[,\t]/).map(x=>x.trim().toLowerCase()),[unit,w,z,n]=cols;
+ if(cols.length!==4||!/^\d+(\.\d+)?$/.test(w)||!bands.includes(Number(w)+' '+unit)||!/^[1-9]$/.test(z)||!/^\d+$/.test(n)||+n<1||+n>1000000){msg.textContent='Check row '+(shipments.length+1)+'. Paste only unit, weight, zone and count.';return}
+ shipments.push({unit,weight:+w,zone:+z,count:+n});total+=Number(n)}
+ out.value=JSON.stringify({shipments});msg.textContent=lines.length+' rows · '+total+' parcels. No data sent.'};
+
 </script></body></html>
